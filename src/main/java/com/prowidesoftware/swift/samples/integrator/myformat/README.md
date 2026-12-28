@@ -65,3 +65,15 @@ element and the source with its transformations is an optional guard: a blank so
 the source minus the deleted fields, elements or members; the MT one prints the per rule deleted count from the
 verbose execution log. `CreateThenDeleteExample` builds a new MT from JSON and removes a field created by an
 earlier rule when a condition spanning two source values holds.
+
+Distributed ledger instructions
+-------------------------------
+
+`Mx2JsonLedgerTransferExample` (MyFormat 10.3.21 or later) maps a pacs.008 into a JSON transfer instruction for a
+ledger platform. The wallet addresses, the token and the network are not in the pacs.008: the application supplies
+them as runtime variables with `TranslationOptions.variables`. `Json2MxLedgerStatusExample` is the way back: it maps
+the ledger event into a pacs.002, running two tables on the same writer, one reading the original pacs.008 and one
+reading the event.
+
+The JSON structures are illustrative and have to be adapted to the platform in use. The examples convert messages
+only, they do not connect to a ledger.
