@@ -73,7 +73,7 @@ import java.util.Map;
  *     "endToEndId": "E2E20261228001",
  *     "amount": "125000.50",
  *     "currency": "EUR",
- *     "token": "EURD",
+ *     "token": "SAMPLE-EUR",
  *     "network": "example-ledger",
  *     "from": {
  *       "name": "ORDERING CUSTOMER",
@@ -150,7 +150,7 @@ public class Mx2JsonLedgerTransferExample {
 
         // data that is not in the pacs.008, resolved by the application
         Map<String, String> variables = new HashMap<>();
-        variables.put("token", "EURD");
+        variables.put("token", "SAMPLE-EUR");
         variables.put("network", "example-ledger");
         variables.put("fromAddress", "0x00000000000000000000000000000000000000a1");
         variables.put("toAddress", "0x00000000000000000000000000000000000000b2");
