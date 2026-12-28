@@ -6,6 +6,7 @@ Format loosely follows [Keep a Changelog](https://keepachangelog.com/).
 ## [Unreleased]
 
 ### Added
+- MyFormat: `Fix2MxSettlementExample` — a FIX ExecutionReport mapped by tag number into a sese.023 settlement instruction, for buy and sell trades, with the settlement data supplied by the application. Requires MyFormat 10.3.22 or later.
 - MyFormat: `Mx2JsonLedgerTransferExample` and `Json2MxLedgerStatusExample` — a pacs.008 mapped into a JSON transfer instruction for a distributed ledger, with the wallet addresses and token supplied by the application, and the ledger event mapped into a pacs.002 tied to the original payment. Requires MyFormat 10.3.21 or later.
 - MyFormat: `MtDeleteExample`, `MxDeleteExample`, `JsonDeleteExample` and `CreateThenDeleteExample` — the `DELETE` write mode on seeded MT, MX and JSON messages, guards, and the create then delete pattern. Requires MyFormat 10.3.19 or later.
 - Translations: `Mt103Pacs008TranslationExample`, `Pacs008Mt103TranslationExample`, `Camt053Mt940TranslationExample`, `PagedTranslationExample`, `BulkTranslationExample`, `ClearingSystemTranslationExample` and `TranslatorConfigurationExample` — factory provider based translations for the main payment pairs, truncation and coverage reports, paged and bulk modes, and the field 103 clearing dispatcher.
