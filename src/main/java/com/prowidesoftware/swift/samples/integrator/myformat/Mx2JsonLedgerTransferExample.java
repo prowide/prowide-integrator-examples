@@ -33,26 +33,81 @@ import java.util.Map;
  * application has to split or refuse it before the translation.
  * <p>
  * See {@link Json2MxLedgerStatusExample} for the way back, from the ledger event to the pacs.002.
+ * <p>
+ * The source pacs.008:
+ * <pre>{@code
+ * <Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.008.001.08">
+ *   <FIToFICstmrCdtTrf>
+ *     <GrpHdr>
+ *       <MsgId>MSG20261228001</MsgId>
+ *       <CreDtTm>2026-12-28T10:00:00+00:00</CreDtTm>
+ *       <NbOfTxs>1</NbOfTxs>
+ *       <SttlmInf><SttlmMtd>INDA</SttlmMtd></SttlmInf>
+ *     </GrpHdr>
+ *     <CdtTrfTxInf>
+ *       <PmtId>
+ *         <InstrId>INSTR20261228001</InstrId>
+ *         <EndToEndId>E2E20261228001</EndToEndId>
+ *         <UETR>8a562c67-ca16-48ba-b074-65581be6f001</UETR>
+ *       </PmtId>
+ *       <IntrBkSttlmAmt Ccy="EUR">125000.50</IntrBkSttlmAmt>
+ *       <IntrBkSttlmDt>2026-12-28</IntrBkSttlmDt>
+ *       <ChrgBr>SHAR</ChrgBr>
+ *       <InstgAgt><FinInstnId><BICFI>AAAABEBBXXX</BICFI></FinInstnId></InstgAgt>
+ *       <InstdAgt><FinInstnId><BICFI>BBBBUS33XXX</BICFI></FinInstnId></InstdAgt>
+ *       <Dbtr><Nm>ORDERING CUSTOMER</Nm></Dbtr>
+ *       <DbtrAcct><Id><IBAN>BE71096123456769</IBAN></Id></DbtrAcct>
+ *       <DbtrAgt><FinInstnId><BICFI>AAAABEBBXXX</BICFI></FinInstnId></DbtrAgt>
+ *       <CdtrAgt><FinInstnId><BICFI>BBBBUS33XXX</BICFI></FinInstnId></CdtrAgt>
+ *       <Cdtr><Nm>BENEFICIARY</Nm></Cdtr>
+ *       <CdtrAcct><Id><Othr><Id>12345678</Id></Othr></Id></CdtrAcct>
+ *     </CdtTrfTxInf>
+ *   </FIToFICstmrCdtTrf>
+ * </Document>
+ * }</pre>
+ * The JSON created from it:
+ * <pre>{@code
+ * {
+ *   "transfer": {
+ *     "uetr": "8a562c67-ca16-48ba-b074-65581be6f001",
+ *     "endToEndId": "E2E20261228001",
+ *     "amount": "125000.50",
+ *     "currency": "EUR",
+ *     "token": "EURD",
+ *     "network": "example-ledger",
+ *     "from": {
+ *       "name": "ORDERING CUSTOMER",
+ *       "account": "BE71096123456769",
+ *       "address": "0x00000000000000000000000000000000000000a1"
+ *     },
+ *     "to": {
+ *       "name": "BENEFICIARY",
+ *       "account": "12345678",
+ *       "address": "0x00000000000000000000000000000000000000b2"
+ *     }
+ *   }
+ * }
+ * }</pre>
  *
  * @since 10.3.21
  */
 public class Mx2JsonLedgerTransferExample {
 
     public static final String mapping = "Source,Transformation,Target,Mode\n"
-            + "/Document/FIToFICstmrCdtTrf/CdtTrfTxInf/PmtId/UETR,,transfer.uetr,\n"
-            + "/Document/FIToFICstmrCdtTrf/CdtTrfTxInf/PmtId/EndToEndId,,transfer.endToEndId,\n"
-            + "/Document/FIToFICstmrCdtTrf/CdtTrfTxInf/IntrBkSttlmAmt,,transfer.amount,\n"
-            + "/Document/FIToFICstmrCdtTrf/CdtTrfTxInf/IntrBkSttlmAmt/@Ccy,,transfer.currency,\n"
+            + "//UETR,,transfer.uetr,\n"
+            + "//EndToEndId,,transfer.endToEndId,\n"
+            + "//IntrBkSttlmAmt,,transfer.amount,\n"
+            + "//IntrBkSttlmAmt/@Ccy,,transfer.currency,\n"
             + "$token,,transfer.token,\n"
             + "$network,,transfer.network,\n"
-            + "/Document/FIToFICstmrCdtTrf/CdtTrfTxInf/Dbtr/Nm,,transfer.from.name,\n"
+            + "//Dbtr/Nm,,transfer.from.name,\n"
             // an account is identified either by IBAN or by another identification, only one of the rules writes
-            + "/Document/FIToFICstmrCdtTrf/CdtTrfTxInf/DbtrAcct/Id/IBAN,,transfer.from.account,\n"
-            + "/Document/FIToFICstmrCdtTrf/CdtTrfTxInf/DbtrAcct/Id/Othr/Id,,transfer.from.account,\n"
+            + "//DbtrAcct/Id/IBAN,,transfer.from.account,\n"
+            + "//DbtrAcct/Id/Othr/Id,,transfer.from.account,\n"
             + "$fromAddress,,transfer.from.address,\n"
-            + "/Document/FIToFICstmrCdtTrf/CdtTrfTxInf/Cdtr/Nm,,transfer.to.name,\n"
-            + "/Document/FIToFICstmrCdtTrf/CdtTrfTxInf/CdtrAcct/Id/IBAN,,transfer.to.account,\n"
-            + "/Document/FIToFICstmrCdtTrf/CdtTrfTxInf/CdtrAcct/Id/Othr/Id,,transfer.to.account,\n"
+            + "//Cdtr/Nm,,transfer.to.name,\n"
+            + "//CdtrAcct/Id/IBAN,,transfer.to.account,\n"
+            + "//CdtrAcct/Id/Othr/Id,,transfer.to.account,\n"
             + "$toAddress,,transfer.to.address,\n";
 
     public static final String sample = "<Document xmlns=\"urn:iso:std:iso:20022:tech:xsd:pacs.008.001.08\">\n"

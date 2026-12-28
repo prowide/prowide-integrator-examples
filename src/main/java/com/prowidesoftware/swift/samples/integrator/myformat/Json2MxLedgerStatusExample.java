@@ -36,6 +36,57 @@ import java.nio.charset.StandardCharsets;
  * <p>
  * The event identifier becomes the message identification, which is limited to 35 characters. The hyphens are removed
  * so that a UUID fits, and a longer identifier aborts the translation.
+ * <p>
+ * The ledger event of a rejected transfer; the original pacs.008 is the one in {@link Mx2JsonLedgerTransferExample}:
+ * <pre>{@code
+ * {
+ *   "event": {
+ *     "id": "3f2504e0-4f89-41d3-9a0c-0305e82c3301",
+ *     "timestamp": "2026-12-28T10:00:05+00:00",
+ *     "uetr": "8a562c67-ca16-48ba-b074-65581be6f001",
+ *     "status": "REJECTED",
+ *     "reason": {"code": "INSUFFICIENT_BALANCE", "text": "Balance of the sender is too low"}
+ *   }
+ * }
+ * }</pre>
+ * The pacs.002 created from both:
+ * <pre>{@code
+ * <?xml version="1.0" encoding="UTF-8" ?>
+ * <pacs:Document xmlns:pacs="urn:iso:std:iso:20022:tech:xsd:pacs.002.001.10">
+ *     <pacs:FIToFIPmtStsRpt>
+ *         <pacs:GrpHdr>
+ *             <pacs:MsgId>3f2504e04f8941d39a0c0305e82c3301</pacs:MsgId>
+ *             <pacs:CreDtTm>2026-12-28T10:00:05+00:00</pacs:CreDtTm>
+ *         </pacs:GrpHdr>
+ *         <pacs:TxInfAndSts>
+ *             <pacs:OrgnlGrpInf>
+ *                 <pacs:OrgnlMsgId>MSG20261228001</pacs:OrgnlMsgId>
+ *                 <pacs:OrgnlMsgNmId>pacs.008.001.08</pacs:OrgnlMsgNmId>
+ *             </pacs:OrgnlGrpInf>
+ *             <pacs:OrgnlInstrId>INSTR20261228001</pacs:OrgnlInstrId>
+ *             <pacs:OrgnlEndToEndId>E2E20261228001</pacs:OrgnlEndToEndId>
+ *             <pacs:OrgnlUETR>8a562c67-ca16-48ba-b074-65581be6f001</pacs:OrgnlUETR>
+ *             <pacs:TxSts>RJCT</pacs:TxSts>
+ *             <pacs:StsRsnInf>
+ *                 <pacs:Rsn>
+ *                     <pacs:Cd>AM04</pacs:Cd>
+ *                 </pacs:Rsn>
+ *                 <pacs:AddtlInf>INSUFFICIENT_BALANCE Balance of the sender is too low</pacs:AddtlInf>
+ *             </pacs:StsRsnInf>
+ *             <pacs:InstgAgt>
+ *                 <pacs:FinInstnId>
+ *                     <pacs:BICFI>BBBBUS33XXX</pacs:BICFI>
+ *                 </pacs:FinInstnId>
+ *             </pacs:InstgAgt>
+ *             <pacs:InstdAgt>
+ *                 <pacs:FinInstnId>
+ *                     <pacs:BICFI>AAAABEBBXXX</pacs:BICFI>
+ *                 </pacs:FinInstnId>
+ *             </pacs:InstdAgt>
+ *         </pacs:TxInfAndSts>
+ *     </pacs:FIToFIPmtStsRpt>
+ * </pacs:Document>
+ * }</pre>
  *
  * @since 10.3.21
  */
