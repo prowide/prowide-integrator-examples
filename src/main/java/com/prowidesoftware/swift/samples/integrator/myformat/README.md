@@ -77,3 +77,11 @@ reading the event.
 
 The JSON structures are illustrative and have to be adapted to the platform in use. The examples convert messages
 only, they do not connect to a ledger.
+
+FIX messages
+------------
+
+`Fix2MxSettlementExample` (MyFormat 10.3.22 or later) maps a FIX ExecutionReport, in the tag=value encoding, into a
+sese.023 settlement instruction. The fields are selected by tag number, without a data dictionary. The settlement data
+that FIX does not carry is supplied by the application as runtime variables, and the side of the trade decides whether
+the securities are received or delivered.

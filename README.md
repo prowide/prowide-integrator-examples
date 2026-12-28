@@ -49,7 +49,7 @@ your environment.
 | SDK           | `com.prowidesoftware.swift.samples.integrator.sdk`          | Format detection, MX creation/parsing, printouts, MtPath, LAU, BIC directory |
 | Validation    | `com.prowidesoftware.swift.samples.integrator.validation`   | MT/MX validation, custom rules and schemas, NAK creation            |
 | Translations  | `com.prowidesoftware.swift.samples.integrator.translations` | MT ↔ MX translations, paged and bulk, truncation/coverage reports   |
-| MyFormat      | `com.prowidesoftware.swift.samples.integrator.myformat`     | CSV/XML/JSON/fixed-length ↔ MT/MX conversions, custom transformers  |
+| MyFormat      | `com.prowidesoftware.swift.samples.integrator.myformat`     | CSV/XML/JSON/fixed-length/FIX ↔ MT/MX conversions, custom transformers |
 | CBPR+         | `com.prowidesoftware.swift.samples.integrator.cbpr`         | Restricted model parsing, CBPR+ validation and translations         |
 | SCORE         | `com.prowidesoftware.swift.samples.integrator.score`        | MT798 envelope parsing, sub-message scheme validation               |
 | SIC           | `com.prowidesoftware.swift.samples.integrator.sic`          | Swiss RTGS model parsing, validation and translations               |
